@@ -50,9 +50,12 @@ Deployed run against the public GitHub Pages URL (same settings, 2 Jan 2027):
 | Best Practices | 100 |
 | SEO | 100 |
 
-- FCP 1.2 s · LCP 1.2 s · Speed Index 1.6 s · TBT 30 ms · CLS 0 — the
-  small increase over localhost is real network latency to GitHub Pages,
-  not extra page weight; no binary audit failed in any category.
+- Across two deployed runs: FCP 1.1–1.2 s · LCP 1.1–1.2 s · Speed Index
+  1.4–1.6 s · TBT 0–30 ms · CLS 0 — the small increase over localhost is
+  real network latency to GitHub Pages, not extra page weight, and the
+  run-to-run spread is normal jitter; no binary audit failed in any
+  category. (The Lighthouse report screenshots submitted with the
+  coursework are from the 1.1 s / 0 ms run.)
 - No horizontal scrolling at the 412 px mobile viewport (emulated
   screenshot checked); navigation wraps and the project grid collapses
   to one column.
@@ -101,7 +104,7 @@ Same deployed/local page tested in two different browser engines:
 
 | Browser | Engine | Version | How tested |
 | --- | --- | --- | --- |
-| Safari | WebKit | 27.0.1 (macOS) | Live load in Safari; JS-driven checks of rendering, theme and form |
+| Safari | WebKit | 27.0.1 (macOS) | Live load of the deployed URL in Safari; JS-driven checks of rendering (6 cards, CSS Grid), theme persistence and form validation, plus a screenshot of the deployed page (submitted side-by-side with Chrome for the cross-browser task) |
 | Google Chrome | Blink | 159.0.8154.113 (macOS) | Headless screenshots at 1280 px, 768 px and (via Lighthouse emulation) 412 px; console checked |
 
 Checks run in both browsers (identical results):
