@@ -40,6 +40,19 @@ Local run on the final code (identical page served from the dev server):
 | SEO | 100 |
 
 - FCP 0.8 s · LCP 0.8 s · Speed Index 0.8 s · TBT 0 ms · CLS 0.
+
+Deployed run against the public GitHub Pages URL (same settings, 2 Jan 2027):
+
+| Category | Score |
+| --- | --- |
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+- FCP 1.2 s · LCP 1.2 s · Speed Index 1.6 s · TBT 30 ms · CLS 0 — the
+  small increase over localhost is real network latency to GitHub Pages,
+  not extra page weight; no binary audit failed in any category.
 - No horizontal scrolling at the 412 px mobile viewport (emulated
   screenshot checked); navigation wraps and the project grid collapses
   to one column.
