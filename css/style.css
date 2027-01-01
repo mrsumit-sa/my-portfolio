@@ -1,90 +1,516 @@
+/* ---------------------------------------------------------------------------
+   Sumit's portfolio — design tokens on :root, dark theme via [data-theme].
+   System font stack only: no web-font requests (faster first paint, more
+   consistent rendering across Safari / Chrome). No external images either.
+--------------------------------------------------------------------------- */
+:root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #eef2f7;
+    --text: #1f2937;
+    --muted: #475569;
+    --border: #d7dee8;
+    --primary: #1d4ed8;
+    --primary-text: #1d4ed8;
+    --danger: #b91c1c;
+    --success: #15803d;
+    --shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #24334d;
+    --text: #e5edf7;
+    --muted: #b6c2d4;
+    --border: #3b4c63;
+    --primary: #2563eb;
+    --primary-text: #93c5fd;
+    --danger: #fca5a5;
+    --success: #4ade80;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* keep anchored sections clear of the sticky header */
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #222;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
+    width: min(1100px, 90%);
+    margin-inline: auto;
 }
 
-header {
+:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+.site-header :focus-visible {
+    outline-color: #ffffff;
+}
+
+.skip-link {
+    position: absolute;
+    top: -4rem;
+    inset-inline-start: 1rem;
+    z-index: 20;
+    background: #ffffff;
+    color: #14213d;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Sticky Flexbox navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #14213d;
-    color: white;
-    padding: 20px 0;
+    color: #ffffff;
+    box-shadow: var(--shadow);
 }
 
-nav {
+.nav {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.9rem;
 }
 
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: white;
+.brand {
+    margin-right: auto;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
     text-decoration: none;
 }
 
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav a {
+    color: #e5edf7;
+    text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+#theme-toggle {
+    font: inherit;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid #8ea3c2;
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
 section {
-    padding: 55px 0;
+    padding: 3.25rem 0;
 }
 
 h1 {
-    font-size: 40px;
-    color: #14213d;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
 }
 
 h2 {
-    margin-bottom: 15px;
-    color: #14213d;
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
-section p {
-    margin-bottom: 10px;
+h2::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background: var(--primary);
 }
 
-footer {
-    background-color: #14213d;
-    color: white;
+h3 {
+    margin: 0 0 0.5rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.92em;
+}
+
+.hero {
+    padding-top: 4rem;
+}
+
+.eyebrow {
+    margin-bottom: 0.5rem;
+    color: var(--primary-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.lead {
+    max-width: 65ch;
+    color: var(--muted);
+    font-size: 1.12rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.65rem 1.3rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: var(--primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-alt);
+    font-size: 0.9rem;
+}
+
+/* Skills: CSS Grid card row */
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-list li {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    font-weight: 600;
+    animation: fade-up 0.5s ease both;
+}
+
+.skill-list li:nth-child(2) { animation-delay: 0.05s; }
+.skill-list li:nth-child(3) { animation-delay: 0.1s; }
+.skill-list li:nth-child(4) { animation-delay: 0.15s; }
+.skill-list li:nth-child(5) { animation-delay: 0.2s; }
+.skill-list li:nth-child(6) { animation-delay: 0.25s; }
+
+/* Projects: responsive CSS Grid rendered by js/render.js from js/data.js */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    animation: fade-up 0.5s ease both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    transform: translateY(-4px);
+}
+
+.project-thumb {
+    display: block;
+    width: 100%;
+    /* Reserve the image's box before it "loads" (inline SVG data URI):
+       fixed ratio = no layout shift (CLS) in either browser. */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.project-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    padding: 1rem 1.1rem 1.25rem;
+}
+
+.project-body p {
+    flex: 1;
+    margin: 0;
+    color: var(--muted);
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tech-list li {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-alt);
+    font-size: 0.78rem;
+}
+
+.project-link {
+    margin-top: 0.5rem;
+    color: var(--primary-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.education-card {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.education-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact: form + info side by side on desktop, stacked on small screens */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 1.5rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.field input.invalid,
+.field textarea.invalid {
+    border-color: var(--danger);
+}
+
+.field-error {
+    display: block;
+    min-height: 1.35em;
+    margin-top: 0.25rem;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+.form-status {
+    margin-top: 0.8rem;
+    font-weight: 600;
+}
+
+.form-status.success {
+    color: var(--success);
+}
+
+.form-status.error {
+    color: var(--danger);
+}
+
+.contact-info a {
+    color: var(--primary-text);
+}
+
+.site-footer {
+    padding: 1.5rem 1rem;
+    background: #14213d;
+    color: #cbd5e1;
     text-align: center;
-    padding: 20px;
+}
+
+.site-footer p {
+    margin-bottom: 0.4rem;
+}
+
+.site-footer a {
+    color: #ffffff;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Tablet & mobile: stack the contact layout, keep nav usable */
+@media (max-width: 800px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
-    nav {
+    section {
+        padding: 2.25rem 0;
+    }
+
+    .hero {
+        padding-top: 2.5rem;
+    }
+
+    .nav {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    nav ul {
-        flex-direction: column;
-        gap: 10px;
+    .brand {
+        margin-right: 0;
     }
 
-    h1 {
-        font-size: 28px;
+    .nav-links {
+        /* Stretch to the nav width so the links wrap inside it instead of
+           sizing to their max-content and overflowing a 412px viewport. */
+        align-self: stretch;
+        width: 100%;
+        gap: 0.6rem 1rem;
     }
 
-    section {
-        padding: 35px 0;
+    /* auto-fit minmax already collapses the project grid to one column;
+       keep cards full width at the narrowest widths for tap targets */
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect users who prefer reduced motion: no smooth scroll, no card motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .button,
+    .project-card,
+    .skip-link {
+        transition: none;
+    }
+
+    .skill-list li,
+    .project-card {
+        animation: none;
+    }
+
+    .project-card:hover {
+        transform: none;
     }
 }

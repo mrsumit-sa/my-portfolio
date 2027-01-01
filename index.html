@@ -1,63 +1,151 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Sumit | Personal Portfolio</title>
-
-    <meta name="description" content="Sumit's personal portfolio showcasing his skills in HTML, CSS, JavaScript, Java, Python and AI & ML projects.">
-
+    <meta name="description" content="Sumit's personal portfolio showcasing skills in HTML, CSS, JavaScript, Java, Python and AI &amp; ML, with projects built using ES6 modules, responsive Grid/Flexbox layouts and a persistent dark/light theme.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+        // Restore the saved theme before first paint so the page never flashes the wrong theme.
+        try {
+            var savedTheme = localStorage.getItem("sumit-portfolio-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (e) { /* storage unavailable (e.g. private mode) — keep the light default */ }
+    </script>
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/script.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header>
-        <nav class="container">
-            <h2>Sumit's Portfolio</h2>
-            <ul>
+    <header class="site-header">
+        <nav class="container nav" aria-label="Primary">
+            <a class="brand" href="#home">Sumit&rsquo;s Portfolio</a>
+            <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
         </nav>
     </header>
 
-    <main>
-        <section id="home" class="container">
-            <h1>Hello, I am Sumit</h1>
-            <p>Computer Science Student | AI & ML</p>
-            <p>Welcome to my personal portfolio website.</p>
+    <main id="main">
+        <section id="home" class="container hero" aria-labelledby="home-heading">
+            <p class="eyebrow">Computer Science Student | AI &amp; ML</p>
+            <h1 id="home-heading">Hello, I am Sumit</h1>
+            <p class="lead">Welcome to my personal portfolio website. I build responsive
+            web pages with semantic HTML, modern CSS (Flexbox &amp; Grid) and JavaScript,
+            including ES6 modules, the Fetch API and browser storage.</p>
+            <p class="hero-actions">
+                <a class="button" href="#projects">View my projects</a>
+                <a class="button secondary" href="#contact">Contact me</a>
+            </p>
+            <ul class="chip-list" aria-label="Highlights">
+                <li class="chip">HTML &amp; CSS</li>
+                <li class="chip">JavaScript (ES6 modules)</li>
+                <li class="chip">Java &amp; Python</li>
+                <li class="chip">Git &amp; GitHub</li>
+            </ul>
         </section>
 
-        <section id="about" class="container">
-            <h2>About Me</h2>
-            <p>I am a Computer Science student interested in
-            programming, web development and artificial intelligence.</p>
+        <section id="about" class="container" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <p>I am a Computer Science student interested in programming, web
+            development and artificial intelligence. This site is my course portfolio:
+            it brings together the practical-lab modules on semantic HTML, CSS design
+            systems, responsive layouts, DOM rendering, form validation, theme
+            switching with <code>localStorage</code> and deployment.</p>
+            <p>The project cards below are not hard-coded — they are rendered
+            dynamically by JavaScript from a data module.</p>
         </section>
 
-        <section id="skills" class="container">
-            <h2>My Skills</h2>
-            <p>HTML, CSS, JavaScript, Java and Python</p>
+        <section id="skills" class="container" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">My Skills</h2>
+            <ul class="skill-list">
+                <li>HTML5 — semantic landmarks &amp; accessible forms</li>
+                <li>CSS3 — custom properties, Flexbox, Grid &amp; media queries</li>
+                <li>JavaScript — ES6 modules, DOM, Fetch API, localStorage</li>
+                <li>Java &amp; Python</li>
+                <li>Git &amp; GitHub — branches, tags &amp; GitHub Pages</li>
+                <li>AI &amp; ML — fundamentals and coursework</li>
+            </ul>
         </section>
 
-        <section id="projects" class="container">
-            <h2>My Projects</h2>
-            <p>Portfolio Website and Expense Tracker</p>
+        <section id="projects" class="container" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">My Projects</h2>
+            <p>Rendered dynamically from <code>js/data.js</code> by
+            <code>js/render.js</code> — open the browser console and view the page
+            source to see the ES6 module structure.</p>
+            <div id="project-grid" class="project-grid">
+                <noscript><p>Enable JavaScript to see the project cards, which are rendered from a JavaScript data array.</p></noscript>
+            </div>
         </section>
 
-        <section id="contact" class="container">
-            <h2>Contact Me</h2>
-            <p>Email: your-kuldeepsingh19449@gmail.com</p>
+        <section id="education" class="container" aria-labelledby="education-heading">
+            <h2 id="education-heading">Education</h2>
+            <article class="education-card">
+                <h3>Computer Science studies</h3>
+                <p>B.Tech student focused on programming, web development and
+                artificial intelligence / machine learning.</p>
+                <p><strong>Bosscoder Academy — Programming for Web Development I</strong>
+                (BTBC123, 6 credits, with BTBC124 laboratory): semantic HTML, CSS
+                layout systems (Flexbox &amp; Grid), responsive design, DOM and async
+                JavaScript, ES6 modules, deployment and performance auditing with
+                Lighthouse.</p>
+            </article>
+        </section>
+
+        <section id="contact" class="container" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact Me</h2>
+            <div class="contact-layout">
+                <form id="contact-form" novalidate>
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                        <span class="field-error" id="name-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                        <span class="field-error" id="email-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input id="subject" name="subject" type="text" required aria-describedby="subject-error">
+                        <span class="field-error" id="subject-error"></span>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+                        <span class="field-error" id="message-error"></span>
+                    </div>
+                    <button class="button" type="submit">Send message</button>
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+                <aside class="contact-info" aria-labelledby="contact-info-heading">
+                    <h3 id="contact-info-heading">Other ways to reach me</h3>
+                    <ul>
+                        <li>GitHub: <a href="https://github.com/mrsumit-sa" target="_blank" rel="noopener noreferrer">@mrsumit-sa</a></li>
+                        <li>Source for this site: <a href="https://github.com/mrsumit-sa/my-portfolio" target="_blank" rel="noopener noreferrer">github.com/mrsumit-sa/my-portfolio</a></li>
+                    </ul>
+                    <p>The form validates in the browser without reloading the page.
+                    It is a front-end coursework demo, so it does not send data to a server.</p>
+                </aside>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>© 2027 Sumit. All Rights Reserved.</p>
+    <footer class="site-footer">
+        <p>&copy; 2027 Sumit. All Rights Reserved.</p>
+        <p>Built with semantic HTML, CSS custom properties and JavaScript ES6 modules.
+        <a href="#home">Back to top</a></p>
     </footer>
-
 </body>
 </html>
